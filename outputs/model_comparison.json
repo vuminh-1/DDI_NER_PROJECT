@@ -1,0 +1,14 @@
+{
+  "Baseline_BiLSTM": {
+    "precision_macro": 0.5561340770024612,
+    "recall_macro": 0.59800749736486,
+    "f1_macro": 0.5645995283815797,
+    "error_count": 220
+  },
+  "BioBERT": {
+    "precision_macro": 0.7303900563896428,
+    "recall_macro": 0.7807853167394109,
+    "f1_macro": 0.7542286359321039,
+    "error_count": 153
+  }
+}
