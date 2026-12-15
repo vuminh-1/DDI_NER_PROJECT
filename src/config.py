@@ -10,10 +10,9 @@ DATA_PROCESSED_DIR = os.path.join(BASE_DIR, "data", "processed")
 
 OUTPUT_DIR = os.path.join(BASE_DIR, "outputs")
 FIGURE_DIR = os.path.join(OUTPUT_DIR, "figures")
-MODEL_DIR = os.path.join(OUTPUT_DIR, "models")
 LOG_DIR = os.path.join(OUTPUT_DIR, "logs")
 
-for directory in [DATA_PROCESSED_DIR, FIGURE_DIR, MODEL_DIR, LOG_DIR]:
+for directory in [DATA_PROCESSED_DIR, FIGURE_DIR, LOG_DIR]:
     os.makedirs(directory, exist_ok=True)
 
 # ==========================================
