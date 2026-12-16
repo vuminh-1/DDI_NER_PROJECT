@@ -8,6 +8,7 @@ from src.config import (
     ID2LABEL,
     LABEL2ID,
     IGNORE_INDEX,
+    DROP_OUT_RATE
 )
 
 
@@ -62,14 +63,14 @@ class BaselineBiLSTMForNER(nn.Module):
 
 class BioBERTForNER(nn.Module):
     """
-    fine-tuning pre-trained model BioBERT 
+    fine-tuning pre-trained model BioBERT
     """
 
     def __init__(
         self,
         model_name: str = MODEL_NAME,
         num_labels: int = NUM_LABELS,
-        dropout_rate: float = 0.15,
+        dropout_rate: float = DROP_OUT_RATE,
     ):
         super().__init__()
         self.num_labels = num_labels

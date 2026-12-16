@@ -25,9 +25,11 @@ from src.final_evaluation import run_final_evaluation
 
 def set_seed(seed: int = RANDOM_SEED):
     """Cố định toàn bộ random seed."""
+    os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+    torch.cuda.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
     torch.backends.cudnn.deterministic = True
     torch.backends.cudnn.benchmark = False
@@ -107,6 +109,7 @@ def main():
         tokenizer=tokenizer,
         batch_size=BATCH_SIZE,
         max_len=MAX_LEN,
+        seed=RANDOM_SEED,
     )
     print(
         f"Đã nạp DataLoaders (Train batches: {len(train_loader)}, "
@@ -126,6 +129,7 @@ def main():
     # 3. Huấn luyện & Đánh giá Baseline BiLSTM
     if args.mode in ["all", "baseline"]:
         print("\n>>> HUẤN LUYỆN MÔ HÌNH BASELINE (BiLSTM) <<<")
+        set_seed(RANDOM_SEED)
         baseline_model = get_model(
             model_type="baseline",
             vocab_size=tokenizer.vocab_size,
@@ -152,6 +156,14 @@ def main():
     # 4. Huấn luyện BioBERT (Mô hình chính)
     if args.mode in ["all", "biobert"]:
         print("\n>>> FINE-TUNE MÔ HÌNH CHÍNH (BioBERT) <<<")
+        set_seed(RANDOM_SEED)
+        # Tạo mới DataLoaders để reset Generator về trạng thái ban đầu (không bị ảnh hưởng bởi Baseline)
+        train_loader, val_loader, _ = create_dataloaders(
+            tokenizer=tokenizer,
+            batch_size=BATCH_SIZE,
+            max_len=MAX_LEN,
+            seed=RANDOM_SEED,
+        )
         biobert_model = get_model(model_type="biobert")
         train_model(
             model=biobert_model,

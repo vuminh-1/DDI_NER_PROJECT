@@ -1,5 +1,7 @@
 import json
 import os
+import random
+import numpy as np
 import torch
 from torch.utils.data import Dataset, DataLoader
 from transformers import AutoTokenizer
@@ -10,7 +12,14 @@ from src.config import (
     MAX_LEN,
     BATCH_SIZE,
     IGNORE_INDEX,
+    RANDOM_SEED,
 )
+
+
+def seed_worker(worker_id):
+    worker_seed = torch.initial_seed() % 2**32
+    np.random.seed(worker_seed)
+    random.seed(worker_seed)
 
 
 class DDINERDataset(Dataset):
@@ -68,7 +77,7 @@ class DDINERDataset(Dataset):
         }
 
 
-def get_tokenizer(model_name=MODEL_NAME): #hàm tokenizer của BioBERT
+def get_tokenizer(model_name=MODEL_NAME):
     return AutoTokenizer.from_pretrained(model_name)
 
 
@@ -76,6 +85,7 @@ def create_dataloaders(
     tokenizer=None,
     batch_size=BATCH_SIZE,
     max_len=MAX_LEN,
+    seed=RANDOM_SEED,
 ):
     if tokenizer is None:
         tokenizer = get_tokenizer()
@@ -96,7 +106,16 @@ def create_dataloaders(
         max_len,
     )
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
+    g = torch.Generator()
+    g.manual_seed(seed)
+
+    train_loader = DataLoader(
+        train_dataset,
+        batch_size=batch_size,
+        shuffle=True,
+        worker_init_fn=seed_worker,
+        generator=g,
+    )
     val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False)
     test_loader = DataLoader(test_dataset, batch_size=batch_size, shuffle=False)
 

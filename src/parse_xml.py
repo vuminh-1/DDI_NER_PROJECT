@@ -18,7 +18,7 @@ from src.config import (
 
 def tokenize_with_offsets(text: str):
     """
-    Tách câu thành các token theo regex \w+(?:[-./]\w+)*|[^\w\s] đi kèm tọa độ ký tự [start, end) trong câu gốc.
+    Tách câu thành các token theo regex đi kèm tọa độ ký tự [start, end) trong câu gốc.
     Ví dụ: "Warfarin" -> ("Warfarin", 16, 24)
     """
     tokens = []

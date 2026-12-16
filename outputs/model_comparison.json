@@ -1,14 +1,14 @@
 {
   "Baseline_BiLSTM": {
-    "precision_macro": 0.5561340770024612,
-    "recall_macro": 0.59800749736486,
-    "f1_macro": 0.5645995283815797,
-    "error_count": 220
+    "precision_macro": 0.510951095007043,
+    "recall_macro": 0.609447903231769,
+    "f1_macro": 0.5477417005314443,
+    "error_count": 255
   },
   "BioBERT": {
-    "precision_macro": 0.7303900563896428,
-    "recall_macro": 0.7807853167394109,
-    "f1_macro": 0.7542286359321039,
-    "error_count": 153
+    "precision_macro": 0.7028059517642851,
+    "recall_macro": 0.7849777648045887,
+    "f1_macro": 0.7411311269375785,
+    "error_count": 161
   }
 }

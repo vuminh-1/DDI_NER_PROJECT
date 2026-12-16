@@ -1,12 +1,12 @@
               precision    recall  f1-score   support
 
-       brand     0.8871    0.9322    0.9091        59
-        drug     0.8085    0.8812    0.8433       345
-      drug_n     0.4386    0.4202    0.4292       119
-       group     0.7874    0.8896    0.8354       154
+       brand     0.8485    0.9492    0.8960        59
+        drug     0.8010    0.9217    0.8571       345
+      drug_n     0.5047    0.4538    0.4779       119
+       group     0.7472    0.8636    0.8012       154
 
-   micro avg     0.7521    0.8065    0.7783       677
-   macro avg     0.7304    0.7808    0.7542       677
-weighted avg     0.7455    0.8065    0.7744       677
+   micro avg     0.7500    0.8287    0.7874       677
+   macro avg     0.7253    0.7971    0.7581       677
+weighted avg     0.7408    0.8287    0.7811       677
 
-Macro-Average -> Precision: 0.7304 | Recall: 0.7808 | F1-Macro: 0.7542
+Macro-Average -> Precision: 0.7253 | Recall: 0.7971 | F1-Macro: 0.7581

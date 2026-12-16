@@ -38,12 +38,13 @@ RANDOM_SEED = 42
 VAL_RATIO = 0.05
 
 MODEL_NAME = "dmis-lab/biobert-v1.1"
-MAX_LEN = 128              
-BATCH_SIZE = 16           
-LEARNING_RATE = 1.5e-5     # Learning rate cho Backbone
-HEAD_LEARNING_RATE = 5e-4  # Learning rate cho Classification Head
+MAX_LEN = 128
+BATCH_SIZE = 16
+LEARNING_RATE = 1e-5     # Learning rate cho Backbone
+HEAD_LEARNING_RATE = 2.5e-4  # Learning rate cho Classification Head
 WEIGHT_DECAY = 0.05
 WARMUP_RATIO = 0.1
-EPOCHS = 6                 
+DROP_OUT_RATE = 0.15
+EPOCHS = 6
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
