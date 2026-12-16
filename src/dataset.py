@@ -68,7 +68,7 @@ class DDINERDataset(Dataset):
         }
 
 
-def get_tokenizer(model_name=MODEL_NAME):
+def get_tokenizer(model_name=MODEL_NAME): #hàm tokenizer của BioBERT
     return AutoTokenizer.from_pretrained(model_name)
 
 

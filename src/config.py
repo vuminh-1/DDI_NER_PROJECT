@@ -1,9 +1,8 @@
 import os
 import torch
 
-# ==========================================
-# 1. ĐƯỜNG DẪN THƯ MỤC DỰ ÁN
-# ==========================================
+
+# ĐƯỜNG DẪN THƯ MỤC DỰ ÁN
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_RAW_DIR = os.path.join(BASE_DIR, "data", "raw")
 DATA_PROCESSED_DIR = os.path.join(BASE_DIR, "data", "processed")
@@ -15,11 +14,9 @@ LOG_DIR = os.path.join(OUTPUT_DIR, "logs")
 for directory in [DATA_PROCESSED_DIR, FIGURE_DIR, LOG_DIR]:
     os.makedirs(directory, exist_ok=True)
 
-# ==========================================
-# 2. ĐỊNH NGHĨA NHÃN CHUẨN BIO
-# ==========================================
-ENTITY_TYPES = ["drug", "brand", "group", "drug_n"]
 
+# ĐỊNH NGHĨA NHÃN CHUẨN BIO
+ENTITY_TYPES = ["drug", "brand", "group", "drug_n"]
 LABEL_LIST = [
     "O",
     "B-drug", "I-drug",
@@ -35,23 +32,18 @@ NUM_LABELS = len(LABEL_LIST)
 # Nhãn đặc biệt để PyTorch CrossEntropyLoss bỏ qua [CLS], [SEP], [PAD] và subword phụ
 IGNORE_INDEX = -100
 
-# ==========================================
-# 3. CẤU HÌNH CHIA DỮ LIỆU & TÁI LẬP
-# ==========================================
+
+# HYPERPARAMETERS
 RANDOM_SEED = 42
 VAL_RATIO = 0.05
 
-# ==========================================
-# 4. HYPERPARAMETERS FINE-TUNE TRANSFORMER
-# ==========================================
-
 MODEL_NAME = "dmis-lab/biobert-v1.1"
-MAX_LEN = 128              # Đổi thành 256 nếu muốn giữ trọn các câu MedLine dài
-BATCH_SIZE = 16            # Tối ưu cho GPU T4 trên Google Colab
-LEARNING_RATE = 1.5e-5     # Learning rate cho tầng Backbone
-HEAD_LEARNING_RATE = 5e-4  # Learning rate cao hơn cho tầng Classification Head
+MAX_LEN = 128              
+BATCH_SIZE = 16           
+LEARNING_RATE = 1.5e-5     # Learning rate cho Backbone
+HEAD_LEARNING_RATE = 5e-4  # Learning rate cho Classification Head
 WEIGHT_DECAY = 0.05
 WARMUP_RATIO = 0.1
-EPOCHS = 6                 # Thường hội tụ tốt sau 4-6 epochs trên DDI NER
+EPOCHS = 6                 
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")

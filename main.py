@@ -24,7 +24,7 @@ from src.final_evaluation import run_final_evaluation
 
 
 def set_seed(seed: int = RANDOM_SEED):
-    """Cố định toàn bộ random seed để đảm bảo tính tái lập (Reproducibility) 100%."""
+    """Cố định toàn bộ random seed."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -50,7 +50,7 @@ def ensure_processed_data(force_reparse: bool = False):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Pipeline huấn luyện & đánh giá mô hình DDI NER (Baseline BiLSTM vs BioBERT)"
+        description="Train hoặc Evaluate Baseline BiLSTM hoặc/và BioBERT"
     )
     parser.add_argument(
         "--mode",
@@ -62,7 +62,7 @@ def main():
     parser.add_argument(
         "--reparse",
         action="store_true",
-        help="Ép chạy lại bước parse XML sang JSON kể cả khi file đã tồn tại",
+        help="Parse data từ XML sang JSON kể cả khi file đã tồn tại",
     )
     parser.add_argument(
         "--baseline_epochs",
@@ -125,7 +125,7 @@ def main():
 
     # 3. Huấn luyện & Đánh giá Baseline BiLSTM
     if args.mode in ["all", "baseline"]:
-        print("\n>>> GIAI ĐOẠN A: HUẤN LUYỆN MÔ HÌNH BASELINE (BiLSTM) <<<")
+        print("\n>>> HUẤN LUYỆN MÔ HÌNH BASELINE (BiLSTM) <<<")
         baseline_model = get_model(
             model_type="baseline",
             vocab_size=tokenizer.vocab_size,
@@ -151,7 +151,7 @@ def main():
 
     # 4. Huấn luyện BioBERT (Mô hình chính)
     if args.mode in ["all", "biobert"]:
-        print("\n>>> GIAI ĐOẠN B: FINE-TUNE MÔ HÌNH CHÍNH (BioBERT) <<<")
+        print("\n>>> FINE-TUNE MÔ HÌNH CHÍNH (BioBERT) <<<")
         biobert_model = get_model(model_type="biobert")
         train_model(
             model=biobert_model,

@@ -26,7 +26,7 @@ DEFAULT_CHECKPOINT_PATH = os.path.join(CHECKPOINT_DIR, "best_version.pt")
 
 def evaluate_val(model, val_loader, device=DEVICE):
     """
-    Hàm đánh giá mô hình trên tập Validation sau mỗi epoch.
+    Hàm đánh giá trên tập Validation
     Tính và in ra: Loss, Accuracy (cấp token) và F1-Macro (cấp thực thể).
     """
     model.eval()
@@ -178,13 +178,13 @@ def train_model(
         # Đánh giá trên tập Validation
         val_metrics = evaluate_val(model, val_loader, device=device)
 
-        # Lưu lịch sử các chỉ số
+        # Lưu history của loss và các metrics
         history["train_loss"].append(avg_train_loss)
         history["val_loss"].append(val_metrics["loss"])
         history["val_accuracy"].append(val_metrics["accuracy"])
         history["val_f1_macro"].append(val_metrics["f1_macro"])
 
-        # Lưu lại trọng số mô hình tốt nhất theo F1-Macro trên tập Validation
+        # Lưu lại bộ trọng số tốt nhất theo F1-Macro trên tập Validation
         if val_metrics["f1_macro"] > best_val_f1:
             best_val_f1 = val_metrics["f1_macro"]
             best_epoch = epoch

@@ -47,7 +47,7 @@ class BaselineBiLSTMForNER(nn.Module):
     def forward(self, input_ids, attention_mask=None, labels=None):
         embeds = self.dropout(self.embedding(input_ids))
         lstm_out, _ = self.lstm(embeds)
-        logits = self.classifier(self.dropout(lstm_out))
+        logits = self.classifier(lstm_out)
 
         loss = None
         if labels is not None:
@@ -62,7 +62,7 @@ class BaselineBiLSTMForNER(nn.Module):
 
 class BioBERTForNER(nn.Module):
     """
-    Mô hình chính: Fine-tune BioBERT cho Token Classification.
+    fine-tuning pre-trained model BioBERT 
     """
 
     def __init__(
@@ -107,7 +107,7 @@ class BioBERTForNER(nn.Module):
 
 def get_model(model_type: str = "biobert", vocab_size: int = 30522):
     """
-    Hàm khởi tạo mô hình theo tên ('baseline' hoặc 'biobert').
+    Hàm khởi tạo model 'baseline' hoặc 'biobert'
     """
     model_type = model_type.lower().strip()
     if model_type == "baseline":

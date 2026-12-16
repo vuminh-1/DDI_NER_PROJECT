@@ -37,7 +37,7 @@ def _to_base_label(bio_tag: str) -> str:
 def extract_entities(tokens, bio_tags):
     """
     Trích xuất danh sách cụm thực thể (chuỗi từ, loại thực thể) từ chuỗi nhãn BIO
-    để hiển thị trực quan trong file phân tích lỗi CSV.
+    để hiển thị trong file error_analysis.csv.
     """
     entities = []
     curr_tokens = []
@@ -127,7 +127,7 @@ def run_final_evaluation(
     device=DEVICE,
 ):
     """
-    Đánh giá toàn diện mô hình tốt nhất trên tập Test:
+    Đánh giá mô hình tốt nhất trên tập Test:
     1. Nạp trọng số từ outputs/checkpoints/best_version.pt.
     2. Xuất bảng Precision, Recall, F1 theo từng thực thể [drug, brand, group, drug_n].
     3. Vẽ Confusion Matrix 5 nhãn gốc.

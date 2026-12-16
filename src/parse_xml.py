@@ -18,7 +18,7 @@ from src.config import (
 
 def tokenize_with_offsets(text: str):
     """
-    Tách câu thành các từ (tokens) kèm theo tọa độ ký tự [start, end) trong câu gốc.
+    Tách câu thành các token theo regex \w+(?:[-./]\w+)*|[^\w\s] đi kèm tọa độ ký tự [start, end) trong câu gốc.
     Ví dụ: "Warfarin" -> ("Warfarin", 16, 24)
     """
     tokens = []
@@ -48,7 +48,7 @@ def align_entities_to_bio(tokens_with_offsets, entities):
     """
     ner_tags = ["O"] * len(tokens_with_offsets)
 
-    # Sắp xếp thực thể theo độ dài giảm dần để ưu tiên cụm từ đầy đủ nếu có chồng lấn hiếm gặp
+    # Sắp xếp các entities theo độ dài giảm dần để ưu tiện các entities dài hơn trong trường hợp có overlap.
     sorted_entities = sorted(
         entities,
         key=lambda e: sum(end - start for start, end in e["spans"]),
@@ -68,7 +68,7 @@ def align_entities_to_bio(tokens_with_offsets, entities):
                     matched_token_indices.append(idx)
                     break
 
-        # Bỏ qua nếu vị trí đã được gán cho một thực thể dài hơn trước đó
+        # Bỏ qua nếu vị trí đã được gán cho một thực thể dài hơn trước đó (overlap)
         if not matched_token_indices or any(ner_tags[i] != "O" for i in matched_token_indices):
             continue
 
@@ -170,7 +170,7 @@ def load_documents_from_folder(folder_path: str, source_name: str):
 
 def print_split_summary(split_name: str, sentences: list):
     """
-    In thống kê nhanh số câu và số lượng từng thực thể để kiểm tra dữ liệu.
+    Thống kê dữ liệu trong tập train/val/test.
     """
     entity_counts = Counter()
     source_counts = Counter()
@@ -187,12 +187,12 @@ def print_split_summary(split_name: str, sentences: list):
 
 def build_and_save_dataset():
     """
-    Pipeline chính: Đọc XML -> Chia Train/Val (95%/5%) theo document -> Lưu JSON.
+    Hàm pipeline chính: Đọc XML -> Chia Train/Val (95%/5%) theo document -> Lưu JSON.
     """
     rng = random.Random(RANDOM_SEED)
     folder_paths = find_target_folders(DATA_RAW_DIR)
 
-    # 1. Đọc dữ liệu Train (tách riêng 2 nguồn để chia Val giữ đúng tỷ lệ nguồn)
+    # 1. Đọc dữ liệu Train (tách riêng 2 nguồn để tập val giữ tỷ lệ giống tập train)
     train_db_docs = load_documents_from_folder(folder_paths["train_drugbank"], "DrugBank")
     train_ml_docs = load_documents_from_folder(folder_paths["train_medline"], "MedLine")
 
