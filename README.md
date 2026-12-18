@@ -16,7 +16,7 @@ Cả hai mô hình sử dụng **CrossEntropyLoss** tiêu chuẩn với `ignore_
 ```
 DDI_NER_PROJECT/
 ├── data/
-│   ├── raw/                        # Đặt bộ dữ liệu DDI Corpus gốc vào đây
+│   ├── raw/                        # Bộ dữ liệu DDI Corpus gốc
 │   │   └── DDICorpus-2013/
 │   └── processed/                  # train.json, val.json, test.json (tự động tạo)
 ├── notebooks/
@@ -25,7 +25,7 @@ DDI_NER_PROJECT/
 │   └── error_analysis.ipynb        # Phân tích lỗi sau khi đánh giá
 ├── outputs/
 │   ├── checkpoints/                # Lưu trọng số tốt nhất (best_baseline.pt, best_version.pt)
-│   ├── figures/                    # Biểu đồ learning curve, confusion matrix
+│   ├── figures/                    # Biểu đồ learning curve, confusion matrix, EDA
 │   ├── logs/                       # Lịch sử huấn luyện JSON
 │   ├── error_analysis.csv          # Các câu dự đoán sai trên tập test
 │   ├── model_comparison.json       # Bảng so sánh kết quả 2 mô hình
@@ -39,7 +39,7 @@ DDI_NER_PROJECT/
 │   ├── final_evaluation.py         # Đánh giá test, confusion matrix, error analysis
 │   └── visualize.py                # Vẽ learning curve
 ├── main.py                         # Entry point chính
-└── requirements.txt
+└── requirements.txt                # Các thư viện cần có
 ```
 
 ---
@@ -56,28 +56,20 @@ Yêu cầu Python ≥ 3.9 và PyTorch ≥ 2.0. Nên dùng GPU (CUDA) để huấ
 
 ## Data & Pretrained Checkpoints
 
-**Dữ liệu gốc** không được đẩy lên repository. Tải DDI Corpus 2013 và giải nén vào:
+**Dữ liệu gốc** Đã có trong repository. Parse lại dữ liệu, processed data sẽ nằm ở:
 
 ```
-data/raw/DDICorpus-2013/
-```
-
-Cấu trúc bên trong cần có các thư mục:
-```
-DDICorpus/Train/DrugBank/
-DDICorpus/Train/MedLine/
-DDICorpus/Test for DrugNER task/DrugBank/
-DDICorpus/Test for DrugNER task/MedLine/
+data/processed/
 ```
 
 `main.py` sẽ **tự động parse XML sang JSON** và lưu vào `data/processed/` nếu các file `train.json`, `val.json`, `test.json` chưa tồn tại. Để parse lại từ đầu, thêm flag `--reparse`.
 
-**Trọng số pretrained** (`best_baseline.pt`, `best_version.pt`) không được đẩy lên repository. Để chạy `--mode eval_only` trên máy local, cần tải checkpoint BioBERT về và đặt tại:
+**Trọng số pretrained trong báo cáo** (`best_baseline.pt`, `best_version.pt`) không được đẩy lên repository vì khá nặng. Để chạy `--mode eval_only` trên máy local, cần tải checkpoint BioBERT về và đặt tại:
 
 ```
 outputs/checkpoints/best_version.pt
 ```
-
+[`Best_version_weights`](https://drive.google.com/file/d/1UQvT4jd5IYiUKYI7iH_YIAnfZR2-Qke4/view?usp=sharing)
 ---
 
 ## Usage
@@ -140,4 +132,4 @@ Mở và chạy notebook [`notebooks/colab_runner.ipynb`](notebooks/colab_runner
 2. Dùng `gdown` tải trọng số `best_version.pt` và `best_baseline.pt` từ Google Drive về `outputs/checkpoints/`, sau đó chạy `python main.py --mode eval_only`
 3. *(Tùy chọn)* Chạy `python main.py` để train lại cả hai mô hình từ đầu
 
-> Lưu ý: bộ dữ liệu DDI Corpus cần được đặt sẵn trong `data/raw/` trước khi chạy. Nếu chạy `--mode eval_only`, dữ liệu vẫn cần có để parse sang JSON.
+> Lưu ý: bộ dữ liệu DDI Corpus đã được đặt sẵn trong `data/raw/` trước khi chạy. Nếu chạy `--mode eval_only`, dữ liệu sẽ được tự động parse sang JSON.
