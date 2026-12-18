@@ -50,7 +50,7 @@ DDI_NER_PROJECT/
 pip install -r requirements.txt
 ```
 
-Yêu cầu Python ≥ 3.9 và PyTorch ≥ 2.0. Nên dùng GPU (CUDA) để huấn luyện BioBERT.
+Yêu cầu Python ≥ 3.9 và PyTorch ≥ 2.0. Nên dùng GPU T4 (CUDA) để huấn luyện BioBERT.
 
 ---
 
@@ -69,7 +69,7 @@ data/processed/
 ```
 outputs/checkpoints/best_version.pt
 ```
-[`Best_version_weights`](https://drive.google.com/file/d/1UQvT4jd5IYiUKYI7iH_YIAnfZR2-Qke4/view?usp=sharing)
+[`Want best_version weights to run from local? Click me`](https://drive.google.com/file/d/1UQvT4jd5IYiUKYI7iH_YIAnfZR2-Qke4/view?usp=sharing)
 ---
 
 ## Usage
@@ -133,3 +133,15 @@ Mở và chạy notebook [`notebooks/colab_runner.ipynb`](notebooks/colab_runner
 3. *(Tùy chọn)* Chạy `python main.py` để train lại cả hai mô hình từ đầu
 
 > Lưu ý: bộ dữ liệu DDI Corpus đã được đặt sẵn trong `data/raw/` trước khi chạy. Nếu chạy `--mode eval_only`, dữ liệu sẽ được tự động parse sang JSON.
+
+---
+
+## EDA and Error Analysis
+
+### 1. EDA
+
+Notebook [`notebooks/eda_exploration.ipynb`](notebooks/eda_exploration.ipynb) có thể chạy cả local và trên Google Colab, chỉ cần đảm bảo trong thư mục làm việc đã có `data/raw/`.
+
+### 2. Error Analysis
+
+Notebook [`notebooks/error_analysis.ipynb`](notebooks/error_analysis.ipynb) có thể chạy cả local và trên Google Colab, chỉ cần đảm bảo trong thư mục làm việc đã có sẵn file `outputs/error_analysis.csv`.
